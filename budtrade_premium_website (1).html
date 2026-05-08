@@ -1,0 +1,403 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0f2942;--navy2:#1a3a5c;--gold:#f59e0b;--gold2:#d97706;--white:#fff;--text:#1a1a2e;}
+body{font-family:var(--font-sans);color:var(--color-text-primary);background:var(--color-background-primary);}
+
+.nav{background:var(--navy);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:200;border-bottom:1px solid rgba(245,158,11,0.15);}
+.nav-logo{color:#fff;font-size:19px;font-weight:500;display:flex;align-items:center;gap:10px;letter-spacing:-0.3px;}
+.logo-icon{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#1a1a1a;font-size:18px;}
+.nav-links{display:flex;gap:0;}
+.nav-links a{color:rgba(255,255,255,0.8);font-size:13px;text-decoration:none;cursor:pointer;padding:8px 14px;border-radius:6px;transition:all 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:2px;left:14px;right:14px;height:2px;background:var(--gold);border-radius:2px;transform:scaleX(0);transition:transform 0.2s;}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.05);}
+.nav-links a.active{color:var(--gold);}
+.nav-links a.active::after{transform:scaleX(1);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-phone{color:rgba(255,255,255,0.7);font-size:12px;display:flex;align-items:center;gap:5px;}
+.nav-cta{background:var(--gold);color:#1a1a1a;border:none;padding:9px 20px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px);}
+
+.hero{background:var(--navy);min-height:440px;display:flex;align-items:center;padding:3rem 2.5rem;position:relative;overflow:hidden;}
+.hero-bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(245,158,11,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,0.04) 1px,transparent 1px);background-size:40px 40px;}
+.hero-accent{position:absolute;right:0;top:0;bottom:0;width:40%;background:rgba(245,158,11,0.03);border-left:1px solid rgba(245,158,11,0.08);}
+.hero-content{position:relative;z-index:1;max-width:520px;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.3);color:var(--gold);font-size:12px;padding:5px 14px;border-radius:20px;margin-bottom:1.5rem;}
+.hero h1{color:#fff;font-size:38px;font-weight:500;line-height:1.15;margin-bottom:1.2rem;letter-spacing:-0.5px;}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero-sub{color:rgba(255,255,255,0.6);font-size:15px;line-height:1.7;margin-bottom:2rem;max-width:420px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-gold{background:var(--gold);color:#1a1a1a;border:none;padding:12px 28px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px;}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.25);padding:12px 28px;border-radius:8px;font-size:14px;cursor:pointer;transition:all 0.2s;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.hero-trust{display:flex;gap:2rem;}
+.trust-item{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.5);font-size:12px;}
+.trust-item i{color:var(--gold);font-size:14px;}
+.hero-right{position:absolute;right:2.5rem;top:50%;transform:translateY(-50%);z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:240px;}
+.mini-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1.1rem;text-align:center;}
+.mini-stat-num{font-size:24px;font-weight:500;color:var(--gold);}
+.mini-stat-label{font-size:11px;color:rgba(255,255,255,0.5);margin-top:3px;}
+
+.ticker{background:var(--gold);padding:10px 2rem;display:flex;align-items:center;gap:2rem;overflow:hidden;}
+.ticker-item{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#1a1a1a;font-size:13px;font-weight:500;}
+.ticker-dot{width:6px;height:6px;background:#1a1a1a;border-radius:50%;opacity:0.4;}
+
+.section{padding:3rem 2.5rem;}
+.section-alt{background:var(--color-background-secondary);}
+.sec-head{margin-bottom:2.2rem;}
+.sec-tag{display:inline-block;background:rgba(245,158,11,0.12);color:#854F0B;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;margin-bottom:0.7rem;letter-spacing:0.04em;}
+.sec-head h2{font-size:26px;font-weight:500;line-height:1.2;letter-spacing:-0.3px;}
+.sec-head h2 em{color:var(--gold2);font-style:normal;}
+.sec-head p{color:var(--color-text-secondary);font-size:14px;margin-top:0.5rem;max-width:500px;}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.svc-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:14px;padding:1.5rem;transition:all 0.25s;cursor:default;position:relative;overflow:hidden;}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transition:transform 0.25s;}
+.svc-card:hover{border-color:rgba(245,158,11,0.4);transform:translateY(-3px);}
+.svc-card:hover::before{transform:scaleX(1);}
+.svc-ico{width:46px;height:46px;border-radius:12px;background:rgba(245,158,11,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--gold2);font-size:22px;transition:background 0.2s;}
+.svc-card:hover .svc-ico{background:var(--gold);color:#1a1a1a;}
+.svc-card h3{font-size:15px;font-weight:500;margin-bottom:6px;}
+.svc-card p{font-size:13px;color:var(--color-text-secondary);line-height:1.6;}
+
+.process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;max-width:700px;margin:0 auto;}
+.process-row::before{content:'';position:absolute;top:22px;left:12%;right:12%;height:1px;background:rgba(245,158,11,0.3);}
+.proc-step{text-align:center;padding:0 0.5rem;}
+.proc-num{width:44px;height:44px;border-radius:50%;background:var(--navy2);color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;margin:0 auto 0.8rem;border:2px solid var(--gold);position:relative;z-index:1;}
+.proc-step h4{font-size:13px;font-weight:500;margin-bottom:4px;}
+.proc-step p{font-size:11px;color:var(--color-text-secondary);}
+
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.proj-card{border-radius:14px;overflow:hidden;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);transition:all 0.25s;}
+.proj-card:hover{transform:translateY(-3px);border-color:rgba(245,158,11,0.3);}
+.proj-thumb{height:130px;display:flex;align-items:center;justify-content:center;position:relative;}
+.proj-thumb-icon{font-size:42px;position:relative;z-index:1;}
+.proj-badge{position:absolute;top:10px;right:10px;background:var(--navy2);color:#fff;font-size:10px;padding:3px 8px;border-radius:20px;}
+.proj-info{padding:1rem 1.1rem;}
+.proj-info h4{font-size:14px;font-weight:500;margin-bottom:4px;}
+.proj-info p{font-size:12px;color:var(--color-text-secondary);line-height:1.5;}
+.proj-meta{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.proj-tag{background:rgba(245,158,11,0.1);color:#854F0B;font-size:11px;padding:2px 8px;border-radius:20px;}
+.proj-year{font-size:11px;color:var(--color-text-secondary);}
+
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.testi-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:14px;padding:1.3rem;}
+.testi-stars{color:var(--gold);font-size:13px;margin-bottom:0.8rem;}
+.testi-text{font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1rem;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:var(--navy2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;flex-shrink:0;}
+.testi-name{font-size:13px;font-weight:500;}
+.testi-role{font-size:11px;color:var(--color-text-secondary);}
+
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.about-text p{font-size:14px;line-height:1.8;color:var(--color-text-secondary);margin-bottom:1rem;}
+.cert-list{display:flex;flex-direction:column;gap:10px;margin-top:1rem;}
+.cert-item{display:flex;align-items:center;gap:10px;background:var(--color-background-secondary);border-radius:10px;padding:0.8rem 1rem;}
+.cert-item i{color:var(--gold);font-size:18px;flex-shrink:0;}
+.cert-item span{font-size:13px;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.astat{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1.2rem;text-align:center;}
+.astat-num{font-size:30px;font-weight:500;color:var(--navy2);}
+.astat-lbl{font-size:12px;color:var(--color-text-secondary);margin-top:3px;}
+
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;align-items:start;}
+.contact-left{}
+.cinfo-card{background:var(--navy2);border-radius:14px;padding:1.5rem;margin-bottom:1rem;}
+.cinfo-card h3{color:#fff;font-size:16px;font-weight:500;margin-bottom:1rem;}
+.cinfo-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem;}
+.cinfo-item:last-child{margin-bottom:0;}
+.cinfo-ico{width:36px;height:36px;background:rgba(245,158,11,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold);font-size:16px;}
+.cinfo-label{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:2px;}
+.cinfo-val{font-size:13px;color:#fff;}
+.cinfo-val a{color:var(--gold);text-decoration:none;}
+.cinfo-val a:hover{text-decoration:underline;}
+.hours-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1.2rem;}
+.hours-card h4{font-size:13px;font-weight:500;margin-bottom:0.8rem;}
+.hours-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.hours-row:last-child{border-bottom:none;}
+.hours-row span:last-child{color:var(--color-text-secondary);}
+.form-box{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:16px;padding:1.8rem;}
+.form-box h3{font-size:16px;font-weight:500;margin-bottom:1.3rem;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.fg label{font-size:12px;color:var(--color-text-secondary);}
+.fg input,.fg select,.fg textarea{border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:9px 12px;font-size:13px;background:var(--color-background-secondary);color:var(--color-text-primary);width:100%;font-family:var(--font-sans);transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gold);}
+.fg textarea{height:80px;resize:none;}
+.sub-btn{width:100%;background:var(--navy2);color:#fff;border:none;padding:12px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.sub-btn:hover{background:var(--gold);color:#1a1a1a;}
+.toast{display:none;background:#d1fae5;border:1px solid #6ee7b7;color:#065f46;padding:12px 16px;border-radius:8px;margin-bottom:1rem;font-size:13px;text-align:center;}
+
+.footer{background:var(--navy);padding:2rem 2.5rem 1.5rem;}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:2rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,0.08);}
+.footer-brand{color:#fff;}
+.footer-logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;margin-bottom:0.8rem;}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;max-width:240px;}
+.footer-col h4{color:rgba(255,255,255,0.7);font-size:12px;margin-bottom:0.8rem;letter-spacing:0.05em;}
+.footer-col a{display:block;color:rgba(255,255,255,0.45);font-size:13px;text-decoration:none;cursor:pointer;padding:3px 0;transition:color 0.2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.2rem;font-size:12px;color:rgba(255,255,255,0.3);}
+.footer-bottom span{color:var(--gold);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{opacity:0;animation:fadeUp 0.5s ease forwards;}
+.d1{animation-delay:0.1s;}
+.d2{animation-delay:0.2s;}
+.d3{animation-delay:0.3s;}
+.d4{animation-delay:0.4s;}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">БудТрейд барилгын компанийн мэргэжлийн вэбсайт</h2>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="logo-icon"><i class="ti ti-building-skyscraper" aria-hidden="true"></i></div>
+    БудТрейд ХХК
+  </div>
+  <div class="nav-links">
+    <a id="nl-home" class="active" onclick="gotoSec('home')">Нүүр</a>
+    <a id="nl-svc" onclick="gotoSec('svc')">Үйлчилгээ</a>
+    <a id="nl-proj" onclick="gotoSec('proj')">Төслүүд</a>
+    <a id="nl-about" onclick="gotoSec('about')">Бидний тухай</a>
+    <a id="nl-contact" onclick="gotoSec('contact')">Холбоо барих</a>
+  </div>
+  <div class="nav-right">
+    <div class="nav-phone"><i class="ti ti-phone" aria-hidden="true" style="font-size:14px;color:#f59e0b;"></i><a href="tel:+97699112233" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:12px;">+976 9911-2233</a></div>
+    <button class="nav-cta" onclick="gotoSec('contact')">Үнийн санал</button>
+  </div>
+</nav>
+
+<section id="sec-home">
+  <div class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-content">
+      <div class="hero-badge fade-in d1"><i class="ti ti-award" aria-hidden="true" style="font-size:13px;"></i> Монголын тэргүүлэх барилгын компани</div>
+      <h1 class="fade-in d2">Таны мөрөөдлийн<br><em>барилгыг</em> бид<br>бүтээнэ</h1>
+      <p class="hero-sub fade-in d3">Орон сууц, арилжааны болон аж үйлдвэрийн барилга байгууламж барих чиглэлээр 15 гаруй жил туршлагатай. Чанар, хугацаа, итгэлцэл — энэ бол бидний амлалт.</p>
+      <div class="hero-btns fade-in d4">
+        <button class="btn-gold" onclick="gotoSec('proj')"><i class="ti ti-layout-grid" aria-hidden="true" style="font-size:15px;"></i> Төслүүд харах</button>
+        <button class="btn-ghost" onclick="gotoSec('contact')">Холбоо барих →</button>
+      </div>
+      <div class="hero-trust fade-in d4">
+        <div class="trust-item"><i class="ti ti-shield-check" aria-hidden="true"></i> ISO баталгаатай</div>
+        <div class="trust-item"><i class="ti ti-clock" aria-hidden="true"></i> Цагт нь дуусгана</div>
+        <div class="trust-item"><i class="ti ti-star" aria-hidden="true"></i> 500+ үйлчлүүлэгч</div>
+      </div>
+    </div>
+    <div class="hero-right fade-in d3">
+      <div class="mini-stat"><div class="mini-stat-num">250+</div><div class="mini-stat-label">Дуусгасан төсөл</div></div>
+      <div class="mini-stat"><div class="mini-stat-num">15</div><div class="mini-stat-label">Жилийн туршлага</div></div>
+      <div class="mini-stat"><div class="mini-stat-num">98%</div><div class="mini-stat-label">Цагт нь дуусгасан</div></div>
+      <div class="mini-stat"><div class="mini-stat-num">100+</div><div class="mini-stat-label">Мэргэжлийн ажилтан</div></div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="ticker-item"><i class="ti ti-map-pin" aria-hidden="true" style="font-size:14px;"></i> Улаанбаатар · Дархан · Эрдэнэт · Орон нутаг</div>
+    <div class="ticker-dot"></div>
+    <div class="ticker-item"><i class="ti ti-phone" aria-hidden="true" style="font-size:14px;"></i> +976 9911-2233</div>
+    <div class="ticker-dot"></div>
+    <div class="ticker-item"><i class="ti ti-clock" aria-hidden="true" style="font-size:14px;"></i> Даваа–Бямба: 09:00–18:00</div>
+    <div class="ticker-dot"></div>
+    <div class="ticker-item"><i class="ti ti-mail" aria-hidden="true" style="font-size:14px;"></i> info@budtrade.mn</div>
+  </div>
+</section>
+
+<section id="sec-svc" class="section section-alt">
+  <div class="sec-head">
+    <div class="sec-tag">ҮЙЛЧИЛГЭЭ</div>
+    <h2>Барилгын бүхий л чиглэлээр<br><em>цогц шийдэл</em></h2>
+    <p>Зураг төслөөс эхлэн ашиглалтад оруулах хүртэл бид бүрэн хариуцна</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-home" aria-hidden="true"></i></div><h3>Орон сууцны барилга</h3><p>Хувийн гэр, байр, давхар байшин барих ажил. Зураг төслөөс ашиглалтад оруулах хүртэл.</p></div>
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-building" aria-hidden="true"></i></div><h3>Арилжааны барилга</h3><p>Оффис байр, дэлгүүр, зочид буудал, ресторан болон бизнесийн барилга байгууламж.</p></div>
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-tool" aria-hidden="true"></i></div><h3>Засвар үйлчилгээ</h3><p>Дотор гаднаас засварлах, дахин төлөвлөх, дотор засал чимэглэлийн бүрэн ажил.</p></div>
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-ruler" aria-hidden="true"></i></div><h3>Зураг төсөл</h3><p>Архитектурын зураг, инженерийн тооцоо, барилгын зөвшөөрөл авах ажил.</p></div>
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-building-factory" aria-hidden="true"></i></div><h3>Аж үйлдвэрийн барилга</h3><p>Үйлдвэрийн байр, агуулах, нарийн тоног төхөөрөмжийн барилга байгууламж.</p></div>
+    <div class="svc-card"><div class="svc-ico"><i class="ti ti-home-2" aria-hidden="true"></i></div><h3>Үл хөдлөх хөрөнгө</h3><p>Орон сууцны цогцолбор, хашаа байшин, хотхоны төлөвлөлт болон худалдаа.</p></div>
+  </div>
+  <div style="margin-top:2rem;">
+    <div class="sec-head" style="margin-bottom:1.5rem;"><h2 style="font-size:20px;">Ажлын <em>үе шат</em></h2></div>
+    <div class="process-row">
+      <div class="proc-step"><div class="proc-num">1</div><h4>Зөвлөгөө</h4><p>Хэрэгцээ тодорхойлох</p></div>
+      <div class="proc-step"><div class="proc-num">2</div><h4>Зураг төсөл</h4><p>Архитектур, инженер</p></div>
+      <div class="proc-step"><div class="proc-num">3</div><h4>Барилга</h4><p>Чанартай гүйцэтгэл</p></div>
+      <div class="proc-step"><div class="proc-num">4</div><h4>Хүлээлгэж өгөх</h4><p>Ашиглалтад оруулах</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sec-proj" class="section">
+  <div class="sec-head">
+    <div class="sec-tag">ТӨСЛҮҮД</div>
+    <h2>Биечлэн хэрэгжүүлсэн <em>ажлуудаас</em></h2>
+    <p>250 гаруй амжилттай дуусгасан төслийн зарим жишээ</p>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card"><div class="proj-thumb" style="background:#e8f4fd;"><div class="proj-thumb-icon">🏢</div><span class="proj-badge">Дууссан</span></div><div class="proj-info"><h4>Туул Тауэр</h4><p>16 давхар оффисын барилга, Хан-Уул дүүрэг, 12,000м²</p><div class="proj-meta"><span class="proj-tag">Арилжааны</span><span class="proj-year">2023</span></div></div></div>
+    <div class="proj-card"><div class="proj-thumb" style="background:#fef9e7;"><div class="proj-thumb-icon">🏠</div><span class="proj-badge">Дууссан</span></div><div class="proj-info"><h4>Налайх Ногоон Хороолол</h4><p>80 айлын орон сууцны цогцолбор, бүрэн дотор засалтай</p><div class="proj-meta"><span class="proj-tag">Орон сууц</span><span class="proj-year">2022</span></div></div></div>
+    <div class="proj-card"><div class="proj-thumb" style="background:#f0fdf4;"><div class="proj-thumb-icon">🏭</div><span class="proj-badge">Дууссан</span></div><div class="proj-info"><h4>Дархан Үйлдвэр</h4><p>5,000м² аж үйлдвэрийн цогцолбор, Дархан хот</p><div class="proj-meta"><span class="proj-tag">Үйлдвэр</span><span class="proj-year">2023</span></div></div></div>
+    <div class="proj-card"><div class="proj-thumb" style="background:#fdf4ff;"><div class="proj-thumb-icon">🏨</div><span class="proj-badge">Дууссан</span></div><div class="proj-info"><h4>Богд Зочид Буудал</h4><p>4 одтой, 120 өрөөний зочид буудал, Сүхбаатар дүүрэг</p><div class="proj-meta"><span class="proj-tag">Арилжааны</span><span class="proj-year">2022</span></div></div></div>
+    <div class="proj-card"><div class="proj-thumb" style="background:#fff7ed;"><div class="proj-thumb-icon">🏪</div><span class="proj-badge">Дууссан</span></div><div class="proj-info"><h4>СХД Худалдааны Төв</h4><p>3 давхар, 8,000м² худалдааны болон оффисын төв</p><div class="proj-meta"><span class="proj-tag">Арилжааны</span><span class="proj-year">2021</span></div></div></div>
+    <div class="proj-card"><div class="proj-thumb" style="background:#ecfdf5;"><div class="proj-thumb-icon">🏡</div><span class="proj-badge">Дууссан</span></div><div class="proj-info"><h4>Заамар Люкс Хашаа</h4><p>Люкс зэрэглэлийн 12 хашаа байшин, ногоон бүс</p><div class="proj-meta"><span class="proj-tag">Орон сууц</span><span class="proj-year">2024</span></div></div></div>
+  </div>
+  <div style="text-align:center;margin-top:2rem;">
+    <button class="btn-gold" onclick="gotoSec('contact')">Өөрийн төслөө хэлэлцэх →</button>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="sec-head">
+    <div class="sec-tag">ҮЙЛЧЛҮҮЛЭГЧИД</div>
+    <h2>Тэдний <em>үнэлгээ</em></h2>
+  </div>
+  <div class="testimonials">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"БудТрейд маань хугацаандаа, чанартай дуусгасан. Инженерүүд нь маш мэргэжлийн. Дахин хамтарна."</p><div class="testi-author"><div class="testi-avatar">Б.О</div><div><div class="testi-name">Б. Очирбат</div><div class="testi-role">Оффис барилгын захиалагч</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Зураг төслөөс эхлэн ашиглалтад оруулах хүртэл бүгдийг нь хариуцаж ажилласан. Маш их баярлалаа!"</p><div class="testi-author"><div class="testi-avatar">Д.М</div><div><div class="testi-name">Д. Мөнхзул</div><div class="testi-role">Орон сууцны захиалагч</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">"Үйлдвэрийн барилгаа 3 сарын дотор дуусгасан. Чанар маш сайн, үнэ зах зээлийн дунджаас боломжийн."</p><div class="testi-author"><div class="testi-avatar">Г.Э</div><div><div class="testi-name">Г. Энхбат</div><div class="testi-role">Үйлдвэрлэлийн компани</div></div></div></div>
+  </div>
+</section>
+
+<section id="sec-about" class="section">
+  <div class="sec-head">
+    <div class="sec-tag">БИДНИЙ ТУХАЙ</div>
+    <h2>2009 оноос хойш <em>итгэлтэй барилгачин</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>БудТрейд ХХК нь 2009 онд үүсгэн байгуулагдсан бөгөөд өнөөдрийг хүртэл Монгол Улсын барилгын салбарт тэргүүлэгч компаниудын нэг болж өссөн.</p>
+      <p>Бид орон сууцны болон арилжааны барилга, дотор засал чимэглэл, зураг төсөл зэрэг барилгын бүхий л чиглэлээр үйлчилгээ үзүүлдэг. Манай 100 гаруй мэргэшсэн ажилтан таны зорилгыг бодит болгоход бэлэн байна.</p>
+      <p>Улаанбаатар хотоос гадна Дархан, Эрдэнэт болон орон нутгийн аймгуудад хүртэл үйлчилж, олон том төслийг амжилттай хэрэгжүүлсэн туршлагатай.</p>
+      <div class="cert-list">
+        <div class="cert-item"><i class="ti ti-certificate" aria-hidden="true"></i><span>ISO 9001:2015 чанарын менежментийн тогтолцоо</span></div>
+        <div class="cert-item"><i class="ti ti-license" aria-hidden="true"></i><span>Барилгын тусгай зөвшөөрөл — 1-р зэрэглэл</span></div>
+        <div class="cert-item"><i class="ti ti-leaf" aria-hidden="true"></i><span>Ногоон барилгын стандарт мөрдөгч</span></div>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="astat"><div class="astat-num">250+</div><div class="astat-lbl">Дуусгасан төсөл</div></div>
+      <div class="astat"><div class="astat-num">15</div><div class="astat-lbl">Жилийн туршлага</div></div>
+      <div class="astat"><div class="astat-num">100+</div><div class="astat-lbl">Мэргэжилтэн</div></div>
+      <div class="astat"><div class="astat-num">98%</div><div class="astat-lbl">Цагт нь дуусгасан</div></div>
+      <div class="astat"><div class="astat-num">21</div><div class="astat-lbl">Аймагт үйлчилсэн</div></div>
+      <div class="astat"><div class="astat-num">500+</div><div class="astat-lbl">Сэтгэл ханасан үйлчлүүлэгч</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="sec-contact" class="section section-alt">
+  <div class="sec-head">
+    <div class="sec-tag">ХОЛБОО БАРИХ</div>
+    <h2>Таны төслийг <em>хэлэлцэцгээе</em></h2>
+    <p>Үнийн санал авахыг хүсвэл мэдээллээ үлдээнэ үү — бид 24 цагийн дотор холбогдоно</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="cinfo-card">
+        <h3>Холбоо барих мэдээлэл</h3>
+        <div class="cinfo-item"><div class="cinfo-ico"><i class="ti ti-phone" aria-hidden="true"></i></div><div><div class="cinfo-label">Утас</div><div class="cinfo-val"><a href="tel:+97699112233">+976 9911-2233</a></div></div></div>
+        <div class="cinfo-item"><div class="cinfo-ico"><i class="ti ti-mail" aria-hidden="true"></i></div><div><div class="cinfo-label">И-мэйл</div><div class="cinfo-val"><a href="mailto:info@budtrade.mn">info@budtrade.mn</a></div></div></div>
+        <div class="cinfo-item"><div class="cinfo-ico"><i class="ti ti-map-pin" aria-hidden="true"></i></div><div><div class="cinfo-label">Хаяг</div><div class="cinfo-val" style="color:rgba(255,255,255,0.8);">Сүхбаатар дүүрэг, 1-р хороо,<br>Бага тойруу 14, Улаанбаатар</div></div></div>
+      </div>
+      <div class="hours-card">
+        <h4>Ажлын цаг</h4>
+        <div class="hours-row"><span>Даваа — Баасан</span><span>09:00 – 18:00</span></div>
+        <div class="hours-row"><span>Бямба</span><span>10:00 – 15:00</span></div>
+        <div class="hours-row"><span>Ням</span><span>Амарна</span></div>
+      </div>
+    </div>
+    <div class="form-box">
+      <h3>Үнийн санал авах</h3>
+      <div id="toast" class="toast"><i class="ti ti-check" aria-hidden="true"></i> Таны хүсэлт амжилттай илгээгдлээ! Бид 24 цагийн дотор холбогдоно.</div>
+      <div class="frow">
+        <div class="fg"><label>Нэр *</label><input type="text" id="fn" placeholder="Таны нэр"></div>
+        <div class="fg"><label>Утас *</label><input type="tel" id="fp" placeholder="99xxxxxx"></div>
+      </div>
+      <div class="fg"><label>И-мэйл</label><input type="email" id="fe" placeholder="example@mail.com"></div>
+      <div class="fg"><label>Үйлчилгээний төрөл</label>
+        <select id="fs">
+          <option>Орон сууцны барилга</option>
+          <option>Арилжааны барилга</option>
+          <option>Засвар үйлчилгээ</option>
+          <option>Зураг төсөл</option>
+          <option>Аж үйлдвэрийн барилга</option>
+          <option>Үл хөдлөх хөрөнгө</option>
+          <option>Бусад</option>
+        </select>
+      </div>
+      <div class="fg"><label>Төсвийн хэмжээ</label>
+        <select id="fb">
+          <option>100 сая хүртэл</option>
+          <option>100–500 сая</option>
+          <option>500 сая – 1 тэрбум</option>
+          <option>1 тэрбумаас дээш</option>
+        </select>
+      </div>
+      <div class="fg"><label>Дэлгэрэнгүй мэдээлэл</label><textarea id="fm" placeholder="Төслийн тухай товч бичнэ үү..."></textarea></div>
+      <button class="sub-btn" onclick="submitF()"><i class="ti ti-send" aria-hidden="true" style="font-size:15px;"></i> Хүсэлт илгээх</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo"><div class="logo-icon" style="width:30px;height:30px;font-size:15px;"><i class="ti ti-building-skyscraper" aria-hidden="true"></i></div> БудТрейд ХХК</div>
+      <p>Монгол Улсын барилгын салбарт 15 гаруй жил итгэлтэй үйлчилж ирсэн тэргүүлэх компани.</p>
+    </div>
+    <div class="footer-col">
+      <h4>ХОЛБООС</h4>
+      <a onclick="gotoSec('home')">Нүүр хуудас</a>
+      <a onclick="gotoSec('svc')">Үйлчилгээнүүд</a>
+      <a onclick="gotoSec('proj')">Төслүүд</a>
+      <a onclick="gotoSec('about')">Бидний тухай</a>
+      <a onclick="gotoSec('contact')">Холбоо барих</a>
+    </div>
+    <div class="footer-col">
+      <h4>ХОЛБОО БАРИХ</h4>
+      <a href="tel:+97699112233">+976 9911-2233</a>
+      <a href="mailto:info@budtrade.mn">info@budtrade.mn</a>
+      <a>Сүхбаатар дүүрэг, УБ</a>
+      <a>Даваа–Бямба: 09:00–18:00</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 <span>БудТрейд ХХК</span> · Бүх эрх хуулиар хамгаалагдсан</div>
+    <div>ISO 9001:2015 · Барилгын тусгай зөвшөөрөл 1-р зэрэглэл</div>
+  </div>
+</footer>
+
+<script>
+var secs=['home','svc','proj','about','contact'];
+function gotoSec(id){
+  var el=document.getElementById('sec-'+id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+  setActive(id);
+}
+function setActive(id){
+  secs.forEach(function(s){
+    var a=document.getElementById('nl-'+s);
+    if(a) a.classList.toggle('active',s===id);
+  });
+}
+window.addEventListener('scroll',function(){
+  var sy=window.scrollY||window.pageYOffset;
+  var cur='home';
+  secs.forEach(function(s){
+    var el=document.getElementById('sec-'+s);
+    if(el&&el.offsetTop-90<=sy) cur=s;
+  });
+  setActive(cur);
+});
+function submitF(){
+  var n=document.getElementById('fn').value.trim();
+  var p=document.getElementById('fp').value.trim();
+  if(!n||!p){alert('Нэр болон утасны дугаараа оруулна уу!');return;}
+  var t=document.getElementById('toast');
+  t.style.display='block';
+  ['fn','fp','fe','fm'].forEach(function(i){document.getElementById(i).value='';});
+  setTimeout(function(){t.style.display='none';},6000);
+}
+</script>
